@@ -8,10 +8,10 @@ popd > /dev/null
 
 if [ ! -d "$FullScriptPath/../../../../DesktopPrivate" ]; then
   echo ""
-  echo "This script is for building the production version of Telegram Desktop."
+  echo "This release script requires the YeatGram signing and publishing tools."
   echo ""
   echo "For building custom versions please visit the build instructions page at:"
-  echo "https://github.com/telegramdesktop/tdesktop/#build-instructions"
+  echo "https://github.com/agusha1337/YeatGram#build-instructions"
   exit
 fi
 
@@ -20,7 +20,7 @@ cd $HomePath
 
 ProjectPath="$HomePath/../out"
 ReleasePath="$ProjectPath/Release"
-BinaryName="Telegram"
+BinaryName="yeatgram"
 
 if [ ! -f "/usr/bin/cmake" ]; then
   ln -s cmake3 /usr/bin/cmake
@@ -29,7 +29,7 @@ fi
 ./configure.sh
 
 cd $ProjectPath
-cmake --build . --config Release --target Telegram
+cmake --build . --config Release --target YeatGram
 cd $ReleasePath
 
 echo "$BinaryName build complete!"

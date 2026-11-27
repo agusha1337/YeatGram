@@ -18,7 +18,7 @@ if (TDESKTOP_API_ID STREQUAL "0" OR TDESKTOP_API_HASH STREQUAL "")
     " \n"
     " PROVIDE: -D TDESKTOP_API_ID=[API_ID] -D TDESKTOP_API_HASH=[API_HASH]\n"
     " \n"
-    " > To build your version of Telegram Desktop you're required to provide\n"
+    " > To build YeatGram you're required to provide\n"
     " > your own 'api_id' and 'api_hash' for the Telegram API access.\n"
     " >\n"
     " > How to obtain your 'api_id' and 'api_hash' is described here:\n"
@@ -37,9 +37,9 @@ if (TDESKTOP_API_ID STREQUAL "0" OR TDESKTOP_API_HASH STREQUAL "")
 endif()
 
 if (DESKTOP_APP_DISABLE_AUTOUPDATE)
-    target_compile_definitions(Telegram PRIVATE TDESKTOP_DISABLE_AUTOUPDATE)
+    target_compile_definitions(YeatGram PRIVATE TDESKTOP_DISABLE_AUTOUPDATE)
 endif()
 
 if (DESKTOP_APP_SPECIAL_TARGET)
-    target_compile_definitions(Telegram PRIVATE TDESKTOP_ALLOW_CLOSED_ALPHA)
+    target_compile_definitions(YeatGram PRIVATE TDESKTOP_ALLOW_CLOSED_ALPHA)
 endif()

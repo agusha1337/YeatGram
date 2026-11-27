@@ -1,20 +1,18 @@
-# exteraGram Desktop – Telegram Desktop based messenger with special features
+# YeatGram
 
-This is the complete source code and the build instructions for the app based on the official [Telegram][telegram] messenger desktop client.
+YeatGram is an unofficial desktop client for [Telegram][telegram], forked from [exteraGram Desktop][upstream].
 
-![image](https://github.com/xmdnx/exteraGramDesktop/assets/72883689/082fe7d6-eeba-4198-83ab-843d08ac909c)
+![YeatGram icon](Telegram/Resources/art/icon128.png)
 
 The source code is published under GPLv3 with OpenSSL exception, the license is available [here][license].
 
-## Exclusive themes
+## Upstream themes
 
-You can add exclusive themes by these links: [Light][etg_light_theme] and [Dark][etg_dark_theme]
-
-Themes repo avaliable [here][etg_themes_repo]
+The original project provides [Light][etg_light_theme] and [Dark][etg_dark_theme] themes. Their source is available in the [upstream themes repository][etg_themes_repo].
 
 ## Supported systems
 
-The latest version is available for
+The inherited Windows build targets are
 
 * Windows 7 and above (x64/x32)
 
@@ -46,10 +44,14 @@ The latest version is available for
 
 ## Build instructions
 
+For a standalone build, use your own Telegram API credentials. Binary auto-updates are disabled by default. Published YeatGram builds appear on the [releases page][releases].
+
 * Windows [(32-bit)][win32] [(64-bit)][win64]
 * [GNU/Linux using Docker][linux]
 
 [//]: # (LINKS)
+[releases]: https://github.com/agusha1337/YeatGram/releases
+[upstream]: https://github.com/xmdnx/exteraGramDesktop
 [telegram]: https://telegram.org
 [license]: LICENSE
 [etg_light_theme]: http://t.me/addtheme/exteraLightTheme

@@ -7,7 +7,7 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 */
 #include "intro/intro_widget.h"
 
-#include "extera/extera_lang.h"
+#include "yeatgram/yeatgram_lang.h"
 #include "intro/intro_start.h"
 #include "intro/intro_phone.h"
 #include "intro/intro_qr.h"
@@ -213,7 +213,7 @@ bool Widget::floatPlayerHandleWheelEvent(QEvent *e) {
 
 void Widget::refreshLang() {
 	_changeLanguage.destroy();
-	ExteraLang::Lang::Load(
+	YeatGramLang::Lang::Load(
 		Lang::GetInstance().baseId(), 
 		Lang::GetInstance().id());
 	createLanguageLink();
@@ -263,7 +263,7 @@ void Widget::createLanguageLink() {
 		_changeLanguage->hide(anim::type::instant);
 		_changeLanguage->entity()->setClickedCallback([=] {
 			Lang::CurrentCloudManager().switchToLanguage(languageId);
-			/* ExteraLang::Lang::Load(
+			/* YeatGramLang::Lang::Load(
 				Lang::GetInstance().baseId(), 
 				Lang::GetInstance().id()); */
 		});

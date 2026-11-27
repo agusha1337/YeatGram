@@ -7,7 +7,7 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 */
 #include "core/launcher.h"
 
-#include "extera/extera_settings.h"
+#include "yeatgram/yeatgram_settings.h"
 #include "platform/platform_launcher.h"
 #include "platform/platform_specific.h"
 #include "base/options.h"
@@ -306,7 +306,7 @@ void Launcher::init() {
 	prepareSettings();
 	initQtMessageLogging();
 
-	QApplication::setApplicationName(u"exteraGramDesktop"_q);
+	QApplication::setApplicationName(u"YeatGram"_q);
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 	// fallback session management is useless for tdesktop since it doesn't have
@@ -340,7 +340,7 @@ void Launcher::initHighDpi() {
 }
 
 int Launcher::exec() {
-	ExteraSettings::JsonSettings::Start();
+	YeatGramSettings::JsonSettings::Start();
 	init();
 
 	if (cLaunchMode() == LaunchModeFixPrevious) {
@@ -352,7 +352,7 @@ int Launcher::exec() {
 	// Must be started before Platform is started.
 	Logs::start();
 	base::options::init(cWorkingDir() + "tdata/experimental_options.json");
-	ExteraSettings::JsonSettings::Load();
+	YeatGramSettings::JsonSettings::Load();
 
 	// Must be called after options are inited.
 	initHighDpi();
@@ -378,7 +378,7 @@ int Launcher::exec() {
 	Platform::start();
 	auto result = executeApplication();
 
-	DEBUG_LOG(("exteraGram finished, result: %1").arg(result));
+	DEBUG_LOG(("YeatGram finished, result: %1").arg(result));
 
 	if (!UpdaterDisabled() && cRestartingUpdate()) {
 		DEBUG_LOG(("Sandbox Info: executing updater to install update."));
@@ -386,7 +386,7 @@ int Launcher::exec() {
 			base::Platform::DeleteDirectory(cWorkingDir() + u"tupdates/temp"_q);
 		}
 	} else if (cRestarting()) {
-		DEBUG_LOG(("Sandbox Info: executing exteraGram because of restart."));
+		DEBUG_LOG(("Sandbox Info: executing YeatGram because of restart."));
 		launchUpdater(UpdaterLaunch::JustRelaunch);
 	}
 

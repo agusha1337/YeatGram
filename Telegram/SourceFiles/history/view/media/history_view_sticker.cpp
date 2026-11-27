@@ -7,7 +7,7 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 */
 #include "history/view/media/history_view_sticker.h"
 
-#include "extera/extera_settings.h"
+#include "yeatgram/yeatgram_settings.h"
 #include "boxes/sticker_set_box.h"
 #include "history/history.h"
 #include "history/history_item_components.h"
@@ -139,8 +139,8 @@ bool Sticker::isEmojiSticker() const {
 }
 
 void Sticker::initSize() {
-	const auto currentStickerHeight = ::ExteraSettings::JsonSettings::GetInt("sticker_height");
-	const auto currentScaleBoth = ::ExteraSettings::JsonSettings::GetBool("sticker_scale_both");
+	const auto currentStickerHeight = ::YeatGramSettings::JsonSettings::GetInt("sticker_height");
+	const auto currentScaleBoth = ::YeatGramSettings::JsonSettings::GetBool("sticker_scale_both");
 	const auto maxHeight = int(st::maxStickerSize / 256.0 * currentStickerHeight);
 	const auto maxWidth = currentScaleBoth ? maxHeight : st::maxStickerSize;
 	
@@ -189,8 +189,8 @@ bool Sticker::readyToDrawAnimationFrame() {
 QSize Sticker::Size() {
 	/* const auto side = std::min(st::maxStickerSize, kMaxSizeFixed);
 	return { side, side }; */
-	const auto currentStickerHeight = ::ExteraSettings::JsonSettings::GetInt("sticker_height");
-	const auto currentScaleBoth = ::ExteraSettings::JsonSettings::GetBool("sticker_scale_both");
+	const auto currentStickerHeight = ::YeatGramSettings::JsonSettings::GetInt("sticker_height");
+	const auto currentScaleBoth = ::YeatGramSettings::JsonSettings::GetBool("sticker_scale_both");
 	const auto maxHeight = int(st::maxStickerSize / 256.0 * currentStickerHeight);
 	const auto maxWidth = currentScaleBoth ? maxHeight : st::maxStickerSize;
 	return { maxWidth, maxHeight };
@@ -216,7 +216,7 @@ QSize Sticker::EmojiEffectSize() {
 QSize Sticker::EmojiSize() {
 	/* const auto side = std::min(st::maxAnimatedEmojiSize, kMaxEmojiSizeFixed);
 	return { side, side }; */
-	const auto currentStickerHeight = ::ExteraSettings::JsonSettings::GetInt("sticker_height");
+	const auto currentStickerHeight = ::YeatGramSettings::JsonSettings::GetInt("sticker_height");
 	const auto maxHeight = int(st::maxStickerSize / 256.0 * currentStickerHeight / 2);
 	const auto side = std::min(maxHeight, kMaxEmojiSizeFixed);
 	return { side, side };

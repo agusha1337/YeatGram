@@ -6,18 +6,18 @@ You will require **api_id** and **api_hash** to access the Telegram API servers.
 
 ### Clone source code
 
-    git clone --recursive https://github.com/telegramdesktop/tdesktop.git
+    git clone --recursive https://github.com/agusha1337/YeatGram.git
 
 ### Prepare libraries
 
-Install [poetry](https://python-poetry.org), go to the `tdesktop/Telegram/build/docker/centos_env` directory and run
+Install [poetry](https://python-poetry.org), go to the `YeatGram/Telegram/build/docker/centos_env` directory and run
 
     poetry install
     poetry run gen_dockerfile | DOCKER_BUILDKIT=1 docker build -t tdesktop:centos_env -
 
 ### Building the project
 
-Go up to the `tdesktop` directory and run (using [your **api_id** and **api_hash**](#obtain-your-api-credentials))
+Go up to the `YeatGram` directory and run (using [your **api_id** and **api_hash**](#obtain-your-api-credentials))
 
     docker run --rm -it \
         -v $PWD:/usr/src/tdesktop \

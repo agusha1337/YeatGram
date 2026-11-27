@@ -7,9 +7,9 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 */
 #include <ui/boxes/single_choice_box.h>
 
-#include "extera/extera_settings.h"
-#include "extera/extera_lang.h"
-#include "extera/extera_settings_menu.h"
+#include "yeatgram/yeatgram_settings.h"
+#include "yeatgram/yeatgram_lang.h"
+#include "yeatgram/yeatgram_settings_menu.h"
 #include "lang_auto.h"
 #include "mainwindow.h"
 #include "settings/settings_common.h"
@@ -33,18 +33,18 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 
 namespace Settings {
 
-    rpl::producer<QString> Extera::title() {
+    rpl::producer<QString> YeatGram::title() {
         return rktr("etg_settings_extera");
     }
 
-    Extera::Extera(
+    YeatGram::YeatGram(
             QWidget *parent,
             not_null<Window::SessionController *> controller)
             : Section(parent) {
         setupContent(controller);
     }
 
-    void Extera::SetupChats(not_null<Ui::VerticalLayout *> container) {
+    void YeatGram::SetupChats(not_null<Ui::VerticalLayout *> container) {
         AddSubsectionTitle(container, rktr("etg_settings_chats"));
 
         const auto stickerHeightLabel = container->add(
@@ -63,43 +63,43 @@ namespace Settings {
 	    };
 	    const auto updateStickerHeight = [=](int value) {
 		    updateStickerHeightLabel(value);
-		    ::ExteraSettings::JsonSettings::Set("sticker_height", value);
-		    ::ExteraSettings::JsonSettings::Write();
+		    ::YeatGramSettings::JsonSettings::Set("sticker_height", value);
+		    ::YeatGramSettings::JsonSettings::Write();
 	    };
 	    stickerHeightSlider->resize(st::settingsAudioVolumeSlider.seekSize);
 	    stickerHeightSlider->setPseudoDiscrete(
 		    193,
 		    [](int val) { return val + 64; },
-		    ::ExteraSettings::JsonSettings::GetInt("sticker_height"),
+		    ::YeatGramSettings::JsonSettings::GetInt("sticker_height"),
 		    updateStickerHeight);
-	    updateStickerHeightLabel(::ExteraSettings::JsonSettings::GetInt("sticker_height"));
+	    updateStickerHeightLabel(::YeatGramSettings::JsonSettings::GetInt("sticker_height"));
 
 
         container->add(
 		object_ptr<Ui::Checkbox>(
 			container,
 			ktr("etg_settings_sticker_scale_both"),
-			::ExteraSettings::JsonSettings::GetBool("sticker_scale_both"),
+			::YeatGramSettings::JsonSettings::GetBool("sticker_scale_both"),
 			st::settingsCheckbox),
 		st::settingsCheckboxPadding
 	    )->checkedChanges(
 	        ) | rpl::filter([](bool checked) {
-		        return (checked != ::ExteraSettings::JsonSettings::GetBool("sticker_scale_both"));
+		        return (checked != ::YeatGramSettings::JsonSettings::GetBool("sticker_scale_both"));
 	        }) | rpl::start_with_next([](bool checked) {
-		        ::ExteraSettings::JsonSettings::Set("sticker_scale_both", checked);
-		        ::ExteraSettings::JsonSettings::Write();
+		        ::YeatGramSettings::JsonSettings::Set("sticker_scale_both", checked);
+		        ::YeatGramSettings::JsonSettings::Write();
 	        }, container->lifetime());
     }
 
-    void Extera::SetupExteraSettings(not_null<Ui::VerticalLayout *> container, not_null<Window::SessionController *> controller) {
+    void YeatGram::SetupYeatGramSettings(not_null<Ui::VerticalLayout *> container, not_null<Window::SessionController *> controller) {
         AddSkip(container);
         SetupChats(container);
     }
 
-    void Extera::setupContent(not_null<Window::SessionController *> controller) {
+    void YeatGram::setupContent(not_null<Window::SessionController *> controller) {
         const auto content = Ui::CreateChild<Ui::VerticalLayout>(this);
 
-        SetupExteraSettings(content, controller);
+        SetupYeatGramSettings(content, controller);
 
         Ui::ResizeFitChild(this, content);
     }

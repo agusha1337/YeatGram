@@ -51,11 +51,11 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "exteraSquad (xmdnx)"
-            VALUE "FileDescription", "exteraGram Desktop Updater"
+            VALUE "CompanyName", "agusha1337"
+            VALUE "FileDescription", "YeatGram Updater"
             VALUE "FileVersion", "4.8.4.0"
             VALUE "LegalCopyright", "Copyright (C) 2021-2023"
-            VALUE "ProductName", "exteraGram Desktop"
+            VALUE "ProductName", "YeatGram"
             VALUE "ProductVersion", "4.8.4.0"
         END
     END

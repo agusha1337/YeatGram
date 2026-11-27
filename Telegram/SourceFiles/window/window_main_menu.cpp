@@ -458,8 +458,8 @@ MainMenu::MainMenu(
 	parentResized();
 
 	_telegram->setMarkedText(Ui::Text::Link(
-		u"exteraGram Desktop"_q,
-		u"https://t.me/exteraGramDesktop"_q));
+		u"YeatGram"_q,
+		u"https://github.com/agusha1337/YeatGram"_q));
 	_telegram->setLinksTrusted();
 	_version->setMarkedText(
 		Ui::Text::Link(

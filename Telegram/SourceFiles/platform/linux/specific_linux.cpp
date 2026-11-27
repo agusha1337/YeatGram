@@ -55,7 +55,7 @@ using Platform::internal::WaylandIntegration;
 namespace Platform {
 namespace {
 
-constexpr auto kDesktopFile = ":/misc/org.telegram.desktop.desktop"_cs;
+constexpr auto kDesktopFile = ":/misc/io.github.agusha1337.YeatGram.desktop"_cs;
 
 bool PortalAutostart(bool start, bool silent) {
 	if (cExeName().isEmpty()) {
@@ -287,8 +287,8 @@ bool GenerateDesktopFile(
 
 	if (!Core::UpdaterDisabled()) {
 		DEBUG_LOG(("App Info: removing old .desktop files"));
-		QFile::remove(u"%1telegram.desktop"_q.arg(targetPath));
-		QFile::remove(u"%1telegramdesktop.desktop"_q.arg(targetPath));
+		QFile::remove(u"%1yeatgram.desktop"_q.arg(targetPath));
+		QFile::remove(u"%1yeatgramdesktop.desktop"_q.arg(targetPath));
 
 		const auto appimagePath = u"file://%1%2"_q.arg(
 			cExeDir(),
@@ -314,7 +314,7 @@ bool GenerateDesktopFile(
 			hashMd5Hex(exePath.constData(), exePath.size(), md5Hash);
 		}
 
-		QFile::remove(u"%1org.telegram.desktop.%2.desktop"_q.arg(
+		QFile::remove(u"%1io.github.agusha1337.YeatGram.%2.desktop"_q.arg(
 			targetPath,
 			md5Hash));
 	}
@@ -361,7 +361,7 @@ void SetApplicationIcon(const QIcon &icon) {
 QString SingleInstanceLocalServerName(const QString &hash) {
 #if defined Q_OS_LINUX && QT_VERSION >= QT_VERSION_CHECK(6, 2, 0)
 	if (KSandbox::isSnap()) {
-		return u"snap.telegram-desktop."_q + hash;
+		return u"snap.yeatgram."_q + hash;
 	}
 	return hash + '-' + cGUIDStr();
 #else // Q_OS_LINUX && Qt >= 6.2.0
@@ -461,19 +461,6 @@ QString ExecutablePathForShortcuts() {
 } // namespace Platform
 
 QString psAppDataPath() {
-	// Previously we used ~/.TelegramDesktop, so look there first.
-	// If we find data there, we should still use it.
-	auto home = QDir::homePath();
-	if (!home.isEmpty()) {
-		auto oldPath = home + u"/.TelegramDesktop/"_q;
-		auto oldSettingsBase = oldPath + u"tdata/settings"_q;
-		if (QFile::exists(oldSettingsBase + '0')
-			|| QFile::exists(oldSettingsBase + '1')
-			|| QFile::exists(oldSettingsBase + 's')) {
-			return oldPath;
-		}
-	}
-
 	return QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + '/';
 }
 
@@ -529,11 +516,11 @@ void start() {
 					md5Hash.data());
 			}
 
-			return u"org.telegram.desktop._%1.desktop"_q.arg(
+			return u"io.github.agusha1337.YeatGram._%1.desktop"_q.arg(
 				md5Hash.constData());
 		}
 
-		return u"org.telegram.desktop.desktop"_q;
+		return u"io.github.agusha1337.YeatGram.desktop"_q;
 	}());
 
 	LOG(("Launcher filename: %1").arg(QGuiApplication::desktopFileName()));

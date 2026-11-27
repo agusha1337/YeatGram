@@ -1,21 +1,21 @@
 [Desktop Entry]
-Name=exteraGram Desktop
+Name=YeatGram
 Comment=Unofficial desktop version of Telegram messaging app
-TryExec=extera-desktop
-Exec=extera-desktop -- %u
-Icon=exteragram
+TryExec=yeatgram
+Exec=yeatgram -- %u
+Icon=yeatgram
 Terminal=false
-StartupWMClass=exteraGramDesktop
+StartupWMClass=YeatGram
 Type=Application
 Categories=Chat;Network;InstantMessaging;Qt;
 MimeType=x-scheme-handler/tg;
-Keywords=tg;chat;im;messaging;messenger;sms;tdesktop;
+Keywords=tg;chat;im;messaging;messenger;sms;yeatgram;
 Actions=quit;
 SingleMainWindow=true
 X-GNOME-UsesNotifications=true
 X-GNOME-SingleWindow=true
 
 [Desktop Action quit]
-Exec=exteraGram-desktop -quit
-Name=Quit exteraGram
+Exec=yeatgram -quit
+Name=Quit YeatGram
 Icon=application-exit

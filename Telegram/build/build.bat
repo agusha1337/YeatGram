@@ -5,10 +5,10 @@ set "FullExecPath=%cd%"
 
 if not exist "%FullScriptPath%..\..\..\DesktopPrivate" (
   echo.
-  echo This script is for building the production version of Telegram Desktop.
+  echo This release script requires the YeatGram signing and publishing tools.
   echo.
   echo For building custom versions please visit the build instructions page at:
-  echo https://github.com/telegramdesktop/tdesktop/#build-instructions
+  echo https://github.com/agusha1337/YeatGram#build-instructions
   exit /b
 )
 
@@ -105,7 +105,7 @@ if %Build64% neq 0 (
 set "ReleasePath=%SolutionPath%\Release"
 set "DeployPath=%ReleasePath%\deploy\%AppVersionStrMajor%\%AppVersionStrFull%"
 set "SignPath=%HomePath%\..\..\DesktopPrivate\Sign.bat"
-set "BinaryName=Telegram"
+set "BinaryName=YeatGram"
 set "DropboxSymbolsPath=Y:\Telegram\symbols"
 set "DropboxSymbolsPathFallback=%HomePath%\..\..\Dropbox\Telegram\symbols"
 set "FinalReleasePath=Z:\Projects\backup\tdesktop"
@@ -169,7 +169,7 @@ call configure.bat
 if %errorlevel% neq 0 goto error
 
 cd "%SolutionPath%"
-call cmake --build . --config Release --target Telegram
+call cmake --build . --config Release --target YeatGram
 if %errorlevel% neq 0 goto error
 
 echo.

@@ -5,10 +5,10 @@ set "FullExecPath=%cd%"
 
 if not exist "%FullScriptPath%..\..\..\DesktopPrivate" (
   echo.
-  echo This script is for building the production version of Telegram Desktop.
+  echo This release script requires the YeatGram signing and publishing tools.
   echo.
   echo For building custom versions please visit the build instructions page at:
-  echo https://github.com/telegramdesktop/tdesktop/#build-instructions
+  echo https://github.com/agusha1337/YeatGram#build-instructions
   exit /b
 )
 
@@ -17,7 +17,7 @@ set "SignAppxPath=%HomePath%\..\..\DesktopPrivate\AppxSign.bat"
 set "ResourcesPath=%HomePath%\Resources"
 set "SolutionPath=%HomePath%\.."
 set "ReleasePath=%HomePath%\..\out\Debug"
-set "BinaryName=Telegram"
+set "BinaryName=YeatGram"
 
 if exist %ReleasePath%\AppX\ (
   echo Result folder out\Debug\AppX already exists!
@@ -26,11 +26,11 @@ if exist %ReleasePath%\AppX\ (
 
 cd "%HomePath%"
 
-call gyp\refresh.bat
+call configure.bat x64 -D DESKTOP_APP_SPECIAL_TARGET=uwp64
 if %errorlevel% neq 0 goto error
 
 cd "%SolutionPath%"
-call ninja -C out/Debug Telegram
+call cmake --build out --config Debug --target YeatGram
 if %errorlevel% neq 0 goto error
 
 cd "%HomePath%"
@@ -39,7 +39,6 @@ mkdir "%ReleasePath%\AppX"
 xcopy "Resources\uwp\AppX\*" "%ReleasePath%\AppX\" /E
 
 set "ResourcePath=%ReleasePath%\AppX\AppxManifest.xml"
-call :repl "Argument= (Publisher=)&quot;CN=536BC709-8EE1-4478-AF22-F0F0F26FF64A&quot;/ $1&quot;CN=Telegram FZ-LLC, O=Telegram FZ-LLC, L=Dubai, C=AE&quot;" "Filename=%ResourcePath%" || goto :error
 call :repl "Argument= (ProcessorArchitecture=)&quot;ARCHITECTURE&quot;/ $1&quot;x64&quot;" "Filename=%ResourcePath%" || goto :error
 
 makepri new /pr Resources\uwp\AppX\ /cf Resources\uwp\priconfig.xml /mn %ReleasePath%\AppX\AppxManifest.xml /of %ReleasePath%\AppX\resources.pri

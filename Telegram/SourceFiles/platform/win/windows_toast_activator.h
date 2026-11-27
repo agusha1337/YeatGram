@@ -10,8 +10,8 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 #include "windows_toastactivator_h.h"
 #include "base/platform/win/wrl/wrl_implements_h.h"
 
-// {F11932D3-6110-4BBC-9B02-B2EC07A1BD19}
-class DECLSPEC_UUID("F11932D3-6110-4BBC-9B02-B2EC07A1BD19") ToastActivator
+// {95DF1673-91E2-593D-9AF4-E9B56EB678C4}
+class DECLSPEC_UUID("95DF1673-91E2-593D-9AF4-E9B56EB678C4") ToastActivator
 	: public ::Microsoft::WRL::RuntimeClass<
 		::Microsoft::WRL::RuntimeClassFlags<::Microsoft::WRL::ClassicCom>,
 		INotificationActivationCallback,

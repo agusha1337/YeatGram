@@ -4,8 +4,8 @@
 # For license and copyright information please follow this link:
 # https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
-add_executable(Telegram WIN32 MACOSX_BUNDLE)
-init_non_host_target(Telegram)
+add_executable(YeatGram WIN32 MACOSX_BUNDLE)
+init_non_host_target(YeatGram)
 
 add_subdirectory(lib_rpl)
 add_subdirectory(lib_crl)
@@ -37,17 +37,17 @@ include(cmake/generate_appdata_changelog.cmake)
 
 if (WIN32)
     include(cmake/generate_midl.cmake)
-    generate_midl(Telegram ${src_loc}
+    generate_midl(YeatGram ${src_loc}
         platform/win/windows_quiethours.idl
         platform/win/windows_toastactivator.idl
     )
 
-    nuget_add_winrt(Telegram)
+    nuget_add_winrt(YeatGram)
 endif()
 
-set_target_properties(Telegram PROPERTIES AUTOMOC ON)
+set_target_properties(YeatGram PROPERTIES AUTOMOC ON)
 
-target_link_libraries(Telegram
+target_link_libraries(YeatGram
 PRIVATE
     tdesktop::lib_tgcalls_legacy
     tdesktop::lib_tgcalls
@@ -90,8 +90,8 @@ PRIVATE
     desktop-app::external_xxhash
 )
 
-target_precompile_headers(Telegram PRIVATE $<$<COMPILE_LANGUAGE:CXX,OBJCXX>:${src_loc}/stdafx.h>)
-nice_target_sources(Telegram ${src_loc}
+target_precompile_headers(YeatGram PRIVATE $<$<COMPILE_LANGUAGE:CXX,OBJCXX>:${src_loc}/stdafx.h>)
+nice_target_sources(YeatGram ${src_loc}
 PRIVATE
     ${style_files}
 
@@ -621,13 +621,13 @@ PRIVATE
     export/view/export_view_settings.h
     export/view/export_view_top_bar.cpp
     export/view/export_view_top_bar.h
-    extera/extera_version.h
-    extera/extera_lang.cpp
-    extera/extera_lang.h
-    extera/extera_settings.cpp
-    extera/extera_settings.h
-    extera/extera_settings_menu.cpp
-    extera/extera_settings_menu.h
+    yeatgram/yeatgram_version.h
+    yeatgram/yeatgram_lang.cpp
+    yeatgram/yeatgram_lang.h
+    yeatgram/yeatgram_settings.cpp
+    yeatgram/yeatgram_settings.h
+    yeatgram/yeatgram_settings_menu.cpp
+    yeatgram/yeatgram_settings_menu.h
     history/admin_log/history_admin_log_filter.cpp
     history/admin_log/history_admin_log_filter.h
     history/admin_log/history_admin_log_inner.cpp
@@ -1403,29 +1403,29 @@ PRIVATE
 )
 
 if (NOT build_winstore)
-    remove_target_sources(Telegram ${src_loc}
+    remove_target_sources(YeatGram ${src_loc}
         platform/win/windows_start_task.cpp
         platform/win/windows_start_task.h
     )
 endif()
 
 if (DESKTOP_APP_DISABLE_WAYLAND_INTEGRATION)
-    remove_target_sources(Telegram ${src_loc}
+    remove_target_sources(YeatGram ${src_loc}
         platform/linux/linux_wayland_integration.cpp
     )
 else()
-    remove_target_sources(Telegram ${src_loc}
+    remove_target_sources(YeatGram ${src_loc}
         platform/linux/linux_wayland_integration_dummy.cpp
     )
 endif()
 
 if (DESKTOP_APP_USE_PACKAGED)
-    remove_target_sources(Telegram ${src_loc}
+    remove_target_sources(YeatGram ${src_loc}
         platform/mac/mac_iconv_helper.c
     )
 endif()
 
-nice_target_sources(Telegram ${res_loc}
+nice_target_sources(YeatGram ${res_loc}
 PRIVATE
     qrc/emoji_1.qrc
     qrc/emoji_2.qrc
@@ -1447,7 +1447,7 @@ PRIVATE
 )
 
 if (APPLE AND NOT build_macstore)
-    nice_target_sources(Telegram ${res_loc}
+    nice_target_sources(YeatGram ${res_loc}
     PRIVATE
         qrc/telegram/mac_icons.qrc
     )
@@ -1455,24 +1455,24 @@ endif()
 
 if (WIN32)
     # message(${CMAKE_GENERATOR})
-    # mt.exe -manifest "${res_loc}/winrc/Telegram.manifest" "-inputresource:\"$<TARGET_FILE:Telegram>\";#1" "-outputresource:\"$<TARGET_FILE:Telegram>\";#1" >NUL
+    # mt.exe -manifest "${res_loc}/winrc/Telegram.manifest" "-inputresource:\"$<TARGET_FILE:YeatGram>\";#1" "-outputresource:\"$<TARGET_FILE:YeatGram>\";#1" >NUL
     # set(hash_symbol "#")
     # set(release $<CONFIG:Release>)
     # add_custom_command(
     # TARGET
-    #     Telegram
+    #     YeatGram
     # POST_BUILD COMMAND
-    #     $<IF:${release},mt.exe,echo.> $<${release}:-manifest> $<${release}:"${res_loc}/winrc/Telegram.manifest"> $<${release}:-inputresource:"$<TARGET_FILE:Telegram>"$<SEMICOLON>${hash_symbol}1> $<${release}:-outputresource:"$<TARGET_FILE:Telegram>"$<SEMICOLON>${hash_symbol}1> $<${release}:$<ANGLE-R>NUL>
+    #     $<IF:${release},mt.exe,echo.> $<${release}:-manifest> $<${release}:"${res_loc}/winrc/Telegram.manifest"> $<${release}:-inputresource:"$<TARGET_FILE:YeatGram>"$<SEMICOLON>${hash_symbol}1> $<${release}:-outputresource:"$<TARGET_FILE:YeatGram>"$<SEMICOLON>${hash_symbol}1> $<${release}:$<ANGLE-R>NUL>
     # COMMENT
     #     $<IF:${release},"Appending compatibility manifest.","Finalizing build.">
     # )
 elseif (APPLE)
     if (NOT DESKTOP_APP_USE_PACKAGED)
-        target_link_libraries(Telegram PRIVATE desktop-app::external_iconv)
+        target_link_libraries(YeatGram PRIVATE desktop-app::external_iconv)
     endif()
 
     set(icons_path ${CMAKE_CURRENT_SOURCE_DIR}/Telegram/Images.xcassets)
-    target_add_resource(Telegram ${icons_path})
+    target_add_resource(YeatGram ${icons_path})
 
     set(lang_packs
         en
@@ -1489,20 +1489,20 @@ elseif (APPLE)
         MACOSX_PACKAGE_LOCATION
             Resources/${lang}.lproj
         )
-        target_sources(Telegram PRIVATE ${strings_path})
+        target_sources(YeatGram PRIVATE ${strings_path})
         source_group(TREE ${res_loc} PREFIX Resources FILES ${strings_path})
     endforeach()
 
-    add_custom_command(TARGET Telegram
+    add_custom_command(TARGET YeatGram
     PRE_LINK
-        COMMAND mkdir -p $<TARGET_FILE_DIR:Telegram>/../Resources
-        COMMAND cp ${CMAKE_BINARY_DIR}/lib_ui.rcc $<TARGET_FILE_DIR:Telegram>/../Resources
+        COMMAND mkdir -p $<TARGET_FILE_DIR:YeatGram>/../Resources
+        COMMAND cp ${CMAKE_BINARY_DIR}/lib_ui.rcc $<TARGET_FILE_DIR:YeatGram>/../Resources
     )
     if (NOT build_macstore)
-        add_custom_command(TARGET Telegram
+        add_custom_command(TARGET YeatGram
         PRE_LINK
-            COMMAND mkdir -p $<TARGET_FILE_DIR:Telegram>/../Frameworks
-            COMMAND cp $<TARGET_FILE:Updater> $<TARGET_FILE_DIR:Telegram>/../Frameworks/
+            COMMAND mkdir -p $<TARGET_FILE_DIR:YeatGram>/../Frameworks
+            COMMAND cp $<TARGET_FILE:Updater> $<TARGET_FILE_DIR:YeatGram>/../Frameworks/
         )
         if (NOT DESKTOP_APP_DISABLE_CRASH_REPORTS)
             if (DESKTOP_APP_MAC_ARCH STREQUAL "x86_64" OR DESKTOP_APP_MAC_ARCH STREQUAL "arm64")
@@ -1510,37 +1510,37 @@ elseif (APPLE)
             else()
                 set(crashpad_dir_part "")
             endif()
-            add_custom_command(TARGET Telegram
+            add_custom_command(TARGET YeatGram
             PRE_LINK
-                COMMAND mkdir -p $<TARGET_FILE_DIR:Telegram>/../Helpers
-                COMMAND cp ${libs_loc}/crashpad/out/$<IF:$<CONFIG:Debug>,Debug,Release>${crashpad_dir_part}/crashpad_handler $<TARGET_FILE_DIR:Telegram>/../Helpers/
+                COMMAND mkdir -p $<TARGET_FILE_DIR:YeatGram>/../Helpers
+                COMMAND cp ${libs_loc}/crashpad/out/$<IF:$<CONFIG:Debug>,Debug,Release>${crashpad_dir_part}/crashpad_handler $<TARGET_FILE_DIR:YeatGram>/../Helpers/
             )
         endif()
     endif()
 else()
-    target_link_libraries(Telegram
+    target_link_libraries(YeatGram
     PRIVATE
         desktop-app::external_glibmm
     )
 
     include(${cmake_helpers_loc}/external/glib/generate_dbus.cmake)
-    generate_dbus(Telegram org.freedesktop.portal. XdpInhibit ${src_loc}/platform/linux/org.freedesktop.portal.Inhibit.xml)
+    generate_dbus(YeatGram org.freedesktop.portal. XdpInhibit ${src_loc}/platform/linux/org.freedesktop.portal.Inhibit.xml)
 
     if (NOT DESKTOP_APP_DISABLE_X11_INTEGRATION)
-        target_link_libraries(Telegram
+        target_link_libraries(YeatGram
         PRIVATE
             desktop-app::external_xcb
         )
     endif()
 
     if (NOT DESKTOP_APP_DISABLE_WAYLAND_INTEGRATION)
-        qt_generate_wayland_protocol_client_sources(Telegram
+        qt_generate_wayland_protocol_client_sources(YeatGram
         FILES
             ${third_party_loc}/wayland/protocol/wayland.xml
             ${third_party_loc}/plasma-wayland-protocols/src/protocols/plasma-shell.xml
         )
 
-        target_link_libraries(Telegram
+        target_link_libraries(YeatGram
         PRIVATE
             desktop-app::external_wayland_client
         )
@@ -1548,32 +1548,32 @@ else()
 endif()
 
 if (build_macstore)
-    set(bundle_identifier "org.telegram.desktop")
+    set(bundle_identifier "io.github.agusha1337.YeatGram")
     set(bundle_entitlements "Telegram Lite.entitlements")
-    set(output_name "Telegram Lite")
-    set_target_properties(Telegram PROPERTIES
+    set(output_name "YeatGram")
+    set_target_properties(YeatGram PROPERTIES
         XCODE_ATTRIBUTE_FRAMEWORK_SEARCH_PATHS ${libs_loc}/breakpad/src/client/mac/build/Release
     )
-    target_link_frameworks(Telegram PRIVATE Breakpad)
-    add_custom_command(TARGET Telegram
+    target_link_frameworks(YeatGram PRIVATE Breakpad)
+    add_custom_command(TARGET YeatGram
     PRE_LINK
-        COMMAND rm -rf $<TARGET_FILE_DIR:Telegram>/../Frameworks
-        COMMAND mkdir -p $<TARGET_FILE_DIR:Telegram>/../Frameworks
-        COMMAND cp -a ${libs_loc}/breakpad/src/client/mac/build/Release/Breakpad.framework $<TARGET_FILE_DIR:Telegram>/../Frameworks/Breakpad.framework
-        COMMAND rm -rf $<TARGET_FILE_DIR:Telegram>/../Frameworks/Breakpad.framework/Resources/crash_report_sender.app
-        COMMAND rm -rf $<TARGET_FILE_DIR:Telegram>/../Frameworks/Breakpad.framework/Resources/Inspector
+        COMMAND rm -rf $<TARGET_FILE_DIR:YeatGram>/../Frameworks
+        COMMAND mkdir -p $<TARGET_FILE_DIR:YeatGram>/../Frameworks
+        COMMAND cp -a ${libs_loc}/breakpad/src/client/mac/build/Release/Breakpad.framework $<TARGET_FILE_DIR:YeatGram>/../Frameworks/Breakpad.framework
+        COMMAND rm -rf $<TARGET_FILE_DIR:YeatGram>/../Frameworks/Breakpad.framework/Resources/crash_report_sender.app
+        COMMAND rm -rf $<TARGET_FILE_DIR:YeatGram>/../Frameworks/Breakpad.framework/Resources/Inspector
     )
 else()
-    set(bundle_identifier "com.tdesktop.Telegram$<$<CONFIG:Debug>:Debug>")
+    set(bundle_identifier "io.github.agusha1337.YeatGram$<$<CONFIG:Debug>:.debug>")
     set(bundle_entitlements "Telegram.entitlements")
-    if (LINUX AND DESKTOP_APP_USE_PACKAGED)
-        set(output_name "telegram-desktop")
+    if (LINUX)
+        set(output_name "yeatgram")
     else()
-        set(output_name "Telegram")
+        set(output_name "YeatGram")
     endif()
 endif()
 
-set_target_properties(Telegram PROPERTIES
+set_target_properties(YeatGram PROPERTIES
     OUTPUT_NAME ${output_name}
     MACOSX_BUNDLE_GUI_IDENTIFIER ${bundle_identifier}
     MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/Telegram.plist
@@ -1593,31 +1593,30 @@ set(entitlement_sources
     "${CMAKE_CURRENT_SOURCE_DIR}/Telegram/Telegram.entitlements"
     "${CMAKE_CURRENT_SOURCE_DIR}/Telegram/Telegram Lite.entitlements"
 )
-target_sources(Telegram PRIVATE ${entitlement_sources})
+target_sources(YeatGram PRIVATE ${entitlement_sources})
 source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR}/Telegram PREFIX Resources FILES ${entitlement_sources})
 
-target_include_directories(Telegram PRIVATE ${src_loc})
+target_include_directories(YeatGram PRIVATE ${src_loc})
 
-target_compile_definitions(Telegram
+target_compile_definitions(YeatGram
 PRIVATE
     TDESKTOP_API_ID=${TDESKTOP_API_ID}
     TDESKTOP_API_HASH=${TDESKTOP_API_HASH}
-    G_LOG_DOMAIN="Telegram"
+    G_LOG_DOMAIN="YeatGram"
 )
 
 if (APPLE
     OR "${CMAKE_GENERATOR}" STREQUAL "Ninja Multi-Config"
-    OR NOT CMAKE_EXECUTABLE_SUFFIX STREQUAL ""
-    OR NOT "${output_name}" STREQUAL "Telegram")
+    OR NOT CMAKE_EXECUTABLE_SUFFIX STREQUAL "")
     set(output_folder ${CMAKE_BINARY_DIR})
 else()
     set(output_folder ${CMAKE_BINARY_DIR}/bin)
 endif()
 
-set_target_properties(Telegram PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${output_folder})
+set_target_properties(YeatGram PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${output_folder})
 
 if (WIN32)
-    target_link_options(Telegram
+    target_link_options(YeatGram
     PRIVATE
         /DELAYLOAD:secur32.dll
         /DELAYLOAD:winmm.dll
@@ -1644,13 +1643,13 @@ if (WIN32)
     )
 endif()
 
-target_prepare_qrc(Telegram)
+target_prepare_qrc(YeatGram)
 
 if ((NOT DESKTOP_APP_DISABLE_AUTOUPDATE OR APPLE) AND NOT build_macstore AND NOT build_winstore)
     add_executable(Updater WIN32)
     init_non_host_target(Updater)
 
-    add_dependencies(Telegram Updater)
+    add_dependencies(YeatGram Updater)
 
     nice_target_sources(Updater ${src_loc}
     PRIVATE
@@ -1690,7 +1689,7 @@ if ((NOT DESKTOP_APP_DISABLE_AUTOUPDATE OR APPLE) AND NOT build_macstore AND NOT
         add_executable(Packer)
         init_target(Packer)
 
-        add_dependencies(Telegram Packer)
+        add_dependencies(YeatGram Packer)
 
         nice_target_sources(Packer ${src_loc}
         PRIVATE
@@ -1712,7 +1711,7 @@ elseif (build_winstore)
     add_executable(StartupTask WIN32)
     init_non_host_target(StartupTask)
 
-    add_dependencies(Telegram StartupTask)
+    add_dependencies(YeatGram StartupTask)
 
     nice_target_sources(StartupTask ${src_loc}
     PRIVATE
@@ -1726,16 +1725,16 @@ endif()
 
 if (LINUX AND DESKTOP_APP_USE_PACKAGED)
     include(GNUInstallDirs)
-    configure_file("../lib/xdg/org.telegram.desktop.metainfo.xml" "${CMAKE_CURRENT_BINARY_DIR}/org.telegram.desktop.metainfo.xml" @ONLY)
-    generate_appdata_changelog(Telegram "${CMAKE_SOURCE_DIR}/changelog.txt" "${CMAKE_CURRENT_BINARY_DIR}/org.telegram.desktop.metainfo.xml")
-    install(TARGETS Telegram RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" BUNDLE DESTINATION "${CMAKE_INSTALL_BINDIR}")
-    install(FILES "Resources/art/icon16.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/16x16/apps" RENAME "telegram.png")
-    install(FILES "Resources/art/icon32.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/32x32/apps" RENAME "telegram.png")
-    install(FILES "Resources/art/icon48.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/48x48/apps" RENAME "telegram.png")
-    install(FILES "Resources/art/icon64.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps" RENAME "telegram.png")
-    install(FILES "Resources/art/icon128.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/128x128/apps" RENAME "telegram.png")
-    install(FILES "Resources/art/icon256.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/256x256/apps" RENAME "telegram.png")
-    install(FILES "Resources/art/icon512.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/512x512/apps" RENAME "telegram.png")
-    install(FILES "../lib/xdg/org.telegram.desktop.desktop" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/applications")
-    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.telegram.desktop.metainfo.xml" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/metainfo")
+    configure_file("../lib/xdg/io.github.agusha1337.YeatGram.metainfo.xml" "${CMAKE_CURRENT_BINARY_DIR}/io.github.agusha1337.YeatGram.metainfo.xml" @ONLY)
+    generate_appdata_changelog(YeatGram "${CMAKE_SOURCE_DIR}/changelog.txt" "${CMAKE_CURRENT_BINARY_DIR}/io.github.agusha1337.YeatGram.metainfo.xml")
+    install(TARGETS YeatGram RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" BUNDLE DESTINATION "${CMAKE_INSTALL_BINDIR}")
+    install(FILES "Resources/art/icon16.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/16x16/apps" RENAME "yeatgram.png")
+    install(FILES "Resources/art/icon32.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/32x32/apps" RENAME "yeatgram.png")
+    install(FILES "Resources/art/icon48.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/48x48/apps" RENAME "yeatgram.png")
+    install(FILES "Resources/art/icon64.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps" RENAME "yeatgram.png")
+    install(FILES "Resources/art/icon128.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/128x128/apps" RENAME "yeatgram.png")
+    install(FILES "Resources/art/icon256.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/256x256/apps" RENAME "yeatgram.png")
+    install(FILES "Resources/art/icon512.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/512x512/apps" RENAME "yeatgram.png")
+    install(FILES "../lib/xdg/io.github.agusha1337.YeatGram.desktop" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/applications")
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/io.github.agusha1337.YeatGram.metainfo.xml" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/metainfo")
 endif()

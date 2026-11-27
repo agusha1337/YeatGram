@@ -10,10 +10,10 @@ arg3="$3"
 
 if [ ! -d "$FullScriptPath/../../../DesktopPrivate" ]; then
   echo ""
-  echo "This script is for building the production version of Telegram Desktop."
+  echo "This release script requires the YeatGram signing and publishing tools."
   echo ""
   echo "For building custom versions please visit the build instructions page at:"
-  echo "https://github.com/telegramdesktop/tdesktop/#build-instructions"
+  echo "https://github.com/agusha1337/YeatGram#build-instructions"
   exit
 fi
 
@@ -58,7 +58,7 @@ if [ "$BuildTarget" == "linux" ]; then
   SetupFile="tsetup.$AppVersionStrFull.tar.xz"
   ProjectPath="$HomePath/../out"
   ReleasePath="$ProjectPath/Release"
-  BinaryName="Telegram"
+  BinaryName="yeatgram"
 elif [ "$BuildTarget" == "mac" ] ; then
   if [ "$arg1" == "x86_64" ] || [ "$arg1" == "arm64" ]; then
     echo "Building version $AppVersionStrFull for macOS 10.12+ ($arg1).."
@@ -91,7 +91,7 @@ elif [ "$BuildTarget" == "mac" ] ; then
   fi
   ProjectPath="$HomePath/../out"
   ReleasePath="$ProjectPath/Release"
-  BinaryName="Telegram"
+  BinaryName="YeatGram"
   if [ "$MacArch" != "" ]; then
     BundleName="$BinaryName.$MacArch.app"
     SetupFile="tsetup.$MacArch.$AppVersionStrFull.dmg"
@@ -107,7 +107,7 @@ elif [ "$BuildTarget" == "macstore" ]; then
   echo "Building version $AppVersionStrFull for Mac App Store.."
   ProjectPath="$HomePath/../out"
   ReleasePath="$ProjectPath/Release"
-  BinaryName="Telegram Lite"
+  BinaryName="YeatGram"
   BundleName="$BinaryName.app"
 else
   Error "Invalid target!"
@@ -258,7 +258,7 @@ if [ "$BuildTarget" == "mac" ] || [ "$BuildTarget" == "macstore" ]; then
       ./configure.sh -D DESKTOP_APP_MAC_ARCH="arm64;x86_64"
 
       cd $ProjectPath
-      cmake --build . --config Release --target Telegram
+      cmake --build . --config Release --target YeatGram
     fi
 
     if [ ! -d "$ReleasePath/$BinaryName.app" ]; then

@@ -1,4 +1,4 @@
-name: telegram-desktop
+name: yeatgram
 adopt-info: telegram
 icon: Telegram/Resources/art/icon512@2x.png
 
@@ -14,13 +14,13 @@ architectures:
   - build-on: ppc64el
 
 apps:
-  telegram-desktop:
-    command: usr/bin/telegram-desktop
+  yeatgram:
+    command: usr/bin/yeatgram
     command-chain:
       - bin/desktop-launch
-    common-id: org.telegram.desktop
-    desktop: usr/share/applications/org.telegram.desktop.desktop
-    autostart: telegram-desktop_telegram-desktop.desktop
+    common-id: io.github.agusha1337.YeatGram
+    desktop: usr/share/applications/io.github.agusha1337.YeatGram.desktop
+    autostart: yeatgram_yeatgram.desktop
     plugs:
       - alsa
       - audio-playback
@@ -92,7 +92,7 @@ parts:
     plugin: cmake
     source: .
     source-type: git
-    parse-info: [usr/share/metainfo/org.telegram.desktop.metainfo.xml]
+    parse-info: [usr/share/metainfo/io.github.agusha1337.YeatGram.metainfo.xml]
     build-environment:
       - LD_LIBRARY_PATH: $CRAFT_STAGE/usr/lib/$CRAFT_ARCH_TRIPLET${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
       - LDFLAGS: ${LDFLAGS:+$LDFLAGS} -s
@@ -153,7 +153,7 @@ parts:
 
       craftctl set version="$version"
 
-      sed -i 's|^Icon=telegram$|Icon=${SNAP}/meta/gui/icon.png|g' lib/xdg/org.telegram.desktop.desktop
+      sed -i 's|^Icon=yeatgram$|Icon=${SNAP}/meta/gui/icon.png|g' lib/xdg/io.github.agusha1337.YeatGram.desktop
     override-build: |
       craftctl default
       rm -rf "$CRAFT_PART_INSTALL/usr/share/icons"

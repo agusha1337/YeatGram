@@ -7,8 +7,8 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 */
 #include "settings/settings_main.h"
 
-#include "extera/extera_settings_menu.h"
-#include "extera/extera_lang.h"
+#include "yeatgram/yeatgram_settings_menu.h"
+#include "yeatgram/yeatgram_lang.h"
 #include "settings/settings_common.h"
 #include "settings/settings_codes.h"
 #include "settings/settings_chat.h"
@@ -321,8 +321,8 @@ void SetupSections(
 	};
 	addSection(
 		rktr("etg_settings_extera"),
-		Extera::Id(),
-		{ &st::settingsIconExtera, kIconRed });
+		YeatGram::Id(),
+		{ &st::settingsIconYeatGram, kIconRed });
 	if (controller->session().supportMode()) {
 		SetupSupport(controller, container);
 

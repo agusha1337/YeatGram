@@ -65,30 +65,30 @@ if building:
 
     os.chdir('../out')
     if uuid == '':
-        result = subprocess.call('cmake --build . --config Debug --target Telegram', shell=True)
+        result = subprocess.call('cmake --build . --config Debug --target YeatGram', shell=True)
         if result != 0:
             finish(1, 'While building Telegram.')
 
     os.chdir('Debug')
     if uuid == '':
-        if not os.path.exists('Telegram.app'):
-            finish(1, 'Telegram.app not found.')
+        if not os.path.exists('YeatGram.app'):
+            finish(1, 'YeatGram.app not found.')
 
-        result = subprocess.call('strip Telegram.app/Contents/MacOS/Telegram', shell=True)
+        result = subprocess.call('strip YeatGram.app/Contents/MacOS/YeatGram', shell=True)
         if result != 0:
             finish(1, 'While stripping Telegram.')
 
-        result = subprocess.call('codesign --force --deep --timestamp --options runtime --sign "Developer ID Application: John Preston" Telegram.app --entitlements "../../Telegram/Telegram/Telegram.entitlements"', shell=True)
+        result = subprocess.call('codesign --force --deep --timestamp --options runtime --sign "Developer ID Application: John Preston" YeatGram.app --entitlements "../../Telegram/Telegram/Telegram.entitlements"', shell=True)
         if result != 0:
             finish(1, 'While signing Telegram.')
 
-        if not os.path.exists('Telegram.app/Contents/Frameworks/Updater'):
+        if not os.path.exists('YeatGram.app/Contents/Frameworks/Updater'):
             finish(1, 'Updater not found.')
-        elif not os.path.exists('Telegram.app/Contents/Helpers/crashpad_handler'):
+        elif not os.path.exists('YeatGram.app/Contents/Helpers/crashpad_handler'):
             finish(1, 'crashpad_handler not found.')
-        elif not os.path.exists('Telegram.app/Contents/Resources/Icon.icns'):
+        elif not os.path.exists('YeatGram.app/Contents/Resources/Icon.icns'):
             finish(1, 'Icon not found.')
-        elif not os.path.exists('Telegram.app/Contents/_CodeSignature'):
+        elif not os.path.exists('YeatGram.app/Contents/_CodeSignature'):
             finish(1, 'Signature not found.')
 
         if os.path.exists(today):
@@ -97,9 +97,9 @@ if building:
         if result != 0:
             finish(1, 'Creating folder ' + today + '/TelegramForcePortable')
 
-        result = subprocess.call('cp -r Telegram.app ' + today + '/', shell=True)
+        result = subprocess.call('cp -r YeatGram.app ' + today + '/', shell=True)
         if result != 0:
-            finish(1, 'Cloning Telegram.app to ' + today + '.')
+            finish(1, 'Cloning YeatGram.app to ' + today + '.')
 
         result = subprocess.call('zip -r ' + archive + ' ' + today, shell=True)
         if result != 0:
@@ -153,15 +153,15 @@ if building:
     if logUrl != '':
         print('Requesting log...')
         logLines = subprocess.check_output('curl ' + logUrl, shell=True).decode('utf-8')
-    result = subprocess.call('xcrun stapler staple Telegram.app', shell=True)
+    result = subprocess.call('xcrun stapler staple YeatGram.app', shell=True)
     if result != 0:
         finish(1, 'Error calling stapler')
 
-    subprocess.call('rm -rf ' + today + '/Telegram.app', shell=True)
+    subprocess.call('rm -rf ' + today + '/YeatGram.app', shell=True)
     subprocess.call('rm ' + archive, shell=True)
-    result = subprocess.call('cp -r Telegram.app ' + today + '/', shell=True)
+    result = subprocess.call('cp -r YeatGram.app ' + today + '/', shell=True)
     if result != 0:
-        finish(1, 'Re-Cloning Telegram.app to ' + today + '.')
+        finish(1, 'Re-Cloning YeatGram.app to ' + today + '.')
 
     result = subprocess.call('zip -r ' + archive + ' ' + today, shell=True)
     if result != 0:
@@ -265,6 +265,6 @@ if len(caption) > 1024:
 if not os.path.exists('../out/Debug/' + outputFolder + '/' + archive):
     finish(1, 'Not built yet.')
 
-subprocess.call(scriptPath + '/../../out/Debug/Telegram.app/Contents/MacOS/Telegram -sendpath interpret://' + scriptPath + '/../../out/Debug/' + outputFolder + '/command.txt', shell=True)
+subprocess.call(scriptPath + '/../../out/Debug/YeatGram.app/Contents/MacOS/YeatGram -sendpath interpret://' + scriptPath + '/../../out/Debug/' + outputFolder + '/command.txt', shell=True)
 
 finish(0)

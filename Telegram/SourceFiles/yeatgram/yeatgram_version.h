@@ -7,6 +7,6 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 */
 #pragma once
 
-constexpr auto AppExteraVersion = 4008004;
-constexpr auto AppExteraVersionStr = "4.8.4";
-constexpr auto AppExteraBetaVersion = true;
+constexpr auto AppYeatGramVersion = 4008004;
+constexpr auto AppYeatGramVersionStr = "4.8.4";
+constexpr auto AppYeatGramBetaVersion = true;

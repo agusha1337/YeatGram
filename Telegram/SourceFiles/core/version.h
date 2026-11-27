@@ -18,10 +18,10 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 #endif // TDESKTOP_ALLOW_CLOSED_ALPHA
 
 // used in Updater.cpp and Setup.iss for Windows
-constexpr auto AppId = "{4356CE01-4137-4C55-9F8B-FB4EEBB6EC0C}"_cs;
-constexpr auto AppNameOld = "exteraGram Win (Unofficial)"_cs;
-constexpr auto AppName = "exteraGram Desktop"_cs;
-constexpr auto AppFile = "exteraGram"_cs;
+constexpr auto AppId = "{D33A2BBB-82DF-50E4-99C5-6AB99E2C8659}"_cs;
+constexpr auto AppNameOld = "YeatGram Win (Unofficial)"_cs;
+constexpr auto AppName = "YeatGram"_cs;
+constexpr auto AppFile = "YeatGram"_cs;
 constexpr auto AppVersion = 4008004;
 constexpr auto AppVersionStr = "4.8.4";
 constexpr auto AppBetaVersion = false;

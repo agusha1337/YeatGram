@@ -7,7 +7,7 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 */
 #include "history/history_widget.h"
 
-#include "extera/extera_settings.h"
+#include "yeatgram/yeatgram_settings.h"
 #include "api/api_editing.h"
 #include "api/api_bot.h"
 #include "api/api_chat_participants.h"
@@ -574,7 +574,7 @@ HistoryWidget::HistoryWidget(
 		});
 	}, lifetime());
 
-	::ExteraSettings::JsonSettings::Events(
+	::YeatGramSettings::JsonSettings::Events(
 		"sticker_height"
 	) | rpl::start_with_next([=] {
 		crl::on_main(this, [=] {
@@ -582,7 +582,7 @@ HistoryWidget::HistoryWidget(
 		});
 	}, lifetime());
 
-	::ExteraSettings::JsonSettings::Events(
+	::YeatGramSettings::JsonSettings::Events(
 		"sticker_scale_both"
 	) | rpl::start_with_next([=] {
 		crl::on_main(this, [=] {

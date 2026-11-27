@@ -7,7 +7,7 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 */
 #include "tray.h"
 
-#include "extera/extera_lang.h"
+#include "yeatgram/yeatgram_lang.h"
 #include "core/application.h"
 #include "core/core_settings.h"
 #include "platform/platform_specific.h"

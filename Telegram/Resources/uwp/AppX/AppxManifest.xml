@@ -7,14 +7,14 @@
    xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
    xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
    IgnorableNamespaces="uap uap2 uap3 desktop rescap">
-  <Identity Name="TelegramMessengerLLP.TelegramDesktop"
+  <Identity Name="agusha1337.YeatGram"
     ProcessorArchitecture="ARCHITECTURE"
-    Publisher="CN=536BC709-8EE1-4478-AF22-F0F0F26FF64A"
+    Publisher="CN=YeatGram"
     Version="4.8.4.0" />
   <Properties>
-    <DisplayName>exteraGram Desktop</DisplayName>
-    <PublisherDisplayName>exteraSquad (xmdnx)</PublisherDisplayName>
-    <Description>exteraGram Desktop messenger</Description>
+    <DisplayName>YeatGram</DisplayName>
+    <PublisherDisplayName>agusha1337</PublisherDisplayName>
+    <Description>YeatGram messenger</Description>
     <Logo>Assets\logo\logo.png</Logo>
   </Properties>
   <Resources>
@@ -27,13 +27,13 @@
     <rescap:Capability Name="runFullTrust"/>
   </Capabilities>
   <Applications>
-    <Application Id="ExteraGram.ExteraGramDesktop.Store" Executable="exteraGram.exe" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="YeatGram.Desktop.Store" Executable="YeatGram.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-       BackgroundColor="#1e94d0"
-       DisplayName="exteraGram Desktop"
+       BackgroundColor="#33246d"
+       DisplayName="YeatGram"
        Square150x150Logo="Assets\logo150\logo150.png"
        Square44x44Logo="Assets\logo44\logo44.png"
-       Description="exteraGram Desktop messenger" />
+       Description="YeatGram messenger" />
       <Extensions>
         <uap3:Extension Category="windows.protocol">
           <uap3:Protocol Name="tg" Parameters="-- &quot;%1&quot;" />
@@ -43,9 +43,9 @@
           Executable="StartupTask.exe"
           EntryPoint="Windows.FullTrustApplication">
           <desktop:StartupTask
-            TaskId="TelegramStartupTask"
+            TaskId="YeatGramStartupTask"
             Enabled="false"
-            DisplayName="exteraGram Desktop" />
+            DisplayName="YeatGram" />
         </desktop:Extension>
       </Extensions>
     </Application>

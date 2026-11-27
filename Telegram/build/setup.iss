@@ -1,14 +1,17 @@
-#define MyAppShortName "exteraGram"
-#define MyAppName "exteraGram Desktop"
-#define MyAppPublisher "xmdnx"
+#define MyAppShortName "YeatGram"
+#define MyAppName "YeatGram"
+#define MyAppPublisher "agusha1337"
 #define MyAppVersion "4.8.4"
-#define MyAppURL "https://t.me/exteraGramDesktop"
-#define ReleasePath "C:\Users\Administrator\source\repos\exteraGramDesktop\out\Release"
-#define MyAppExeName "exteraGram.exe"
-#define MyAppId "4356CE01-4137-4C55-9F8B-FB4EEBB6EC0C"
+#define MyAppURL "https://github.com/agusha1337/YeatGram"
+#ifndef ReleasePath
+  #define ReleasePath SourcePath + "..\..\out\Release"
+#endif
+#define MyAppExeName "YeatGram.exe"
+#define MyAppId "D33A2BBB-82DF-50E4-99C5-6AB99E2C8659"
 #define CurrentYear GetDateTimeString('yyyy','','')
-#define MyBuildTarget "win64"
-#define MyAppVersionFull "4.8.4-06072023" ; CHANGE DATE HERE BEFORE COMPILATION
+#ifndef MyBuildTarget
+  #define MyBuildTarget "win64"
+#endif
 
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application.
@@ -17,7 +20,7 @@
 AppId={{{#MyAppId}}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
-AppCopyright={#MyAppPublisher} 2021-{#CurrentYear}
+AppCopyright={#MyAppPublisher} {#CurrentYear}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
@@ -28,7 +31,7 @@ AllowNoIcons=yes
 OutputDir={#ReleasePath}
 SetupIconFile={#SourcePath}..\Resources\art\icon256.ico
 UninstallDisplayName={#MyAppName}
-UninstallDisplayIcon={app}\exteraGram.exe
+UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma
 SolidCompression=yes
 DisableStartupPrompt=yes
@@ -41,11 +44,11 @@ DisableProgramGroupPage=no
 #if MyBuildTarget == "win64"
   ArchitecturesAllowed="x64 arm64"
   ArchitecturesInstallIn64BitMode="x64 arm64"
-  OutputBaseFilename=etgdsetup-x64.{#MyAppVersionFull}
+  OutputBaseFilename=YeatGram-setup-x64-{#MyAppVersion}
   #define ArchModulesFolder "x64"
   AppVerName={#MyAppName} {#MyAppVersion} 64bit
 #else
-  OutputBaseFilename=etgdsetup.{#MyAppVersionFull}
+  OutputBaseFilename=YeatGram-setup-x86-{#MyAppVersion}
   #define ArchModulesFolder "x86"
   AppVerName={#MyAppName} {#MyAppVersion} 32bit
 #endif
@@ -68,7 +71,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescription: "{cm:AdditionalIcons}"; OnlyBelowVersion: 0,6.1
 
 [Files]
-Source: "{#ReleasePath}\exteraGram.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#ReleasePath}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#ReleasePath}\{#ModulesFolder}\d3d\d3dcompiler_47.dll"; DestDir: "{app}\{#ModulesFolder}\d3d"; Flags: ignoreversion
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 

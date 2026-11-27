@@ -7,7 +7,7 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 */
 #include "boxes/about_box.h"
 
-#include "extera/extera_lang.h"
+#include "yeatgram/yeatgram_lang.h"
 #include "lang/lang_keys.h"
 #include "mainwidget.h"
 #include "mainwindow.h"
@@ -18,13 +18,9 @@ https://github.com/xmdnx/exteraGramDesktop/blob/dev/LEGAL
 #include "base/platform/base_platform_info.h"
 #include "core/file_utilities.h"
 #include "core/click_handler_types.h"
-#include "core/update_checker.h"
 #include "core/application.h"
 #include "styles/style_layers.h"
 #include "styles/style_boxes.h"
-
-#include <QtGui/QGuiApplication>
-#include <QtGui/QClipboard>
 
 namespace {
 
@@ -40,18 +36,18 @@ rpl::producer<TextWithEntities> Text2() {
 		lt_gpl_link,
 		rpl::single(Ui::Text::Link(
 			"GNU GPL",
-			"https://github.com/xmdnx/exteraGramDesktop/blob/master/LICENSE")),
+			"https://github.com/agusha1337/YeatGram/blob/dev/LICENSE")),
 		lt_github_link,
 		rpl::single(Ui::Text::Link(
 			"GitHub",
-			"https://github.com/xmdnx/exteraGramDesktop")),
+			"https://github.com/agusha1337/YeatGram")),
 		Ui::Text::WithEntities);
 }
 
 rpl::producer<TextWithEntities> Text3() {
 	return rktre("etg_about_text3", {
 		"channel_link",
-		Ui::Text::Link(ktr("etg_about_text3_channel"), "https://t.me/exteraGramDesktop")
+		Ui::Text::Link(ktr("etg_about_text3_project"), "https://github.com/agusha1337/YeatGram")
 	}, {
 		"faq_link",
 		Ui::Text::Link(tr::lng_about_text3_faq(tr::now), telegramFaqLink())
@@ -68,7 +64,7 @@ AboutBox::AboutBox(QWidget *parent)
 }
 
 void AboutBox::prepare() {
-	setTitle(rpl::single(u"exteraGram Desktop"_q));
+	setTitle(rpl::single(u"YeatGram"_q));
 
 	addButton(tr::lng_close(), [this] { closeBox(); });
 
@@ -97,31 +93,7 @@ void AboutBox::resizeEvent(QResizeEvent *e) {
 }
 
 void AboutBox::showVersionHistory() {
-	if (cRealAlphaVersion()) {
-		auto url = u"https://tdesktop.com/"_q;
-		if (Platform::IsWindows32Bit()) {
-			url += u"win/%1.zip"_q;
-		} else if (Platform::IsWindows64Bit()) {
-			url += u"win64/%1.zip"_q;
-		} else if (Platform::IsMac()) {
-			url += u"mac/%1.zip"_q;
-		} else if (Platform::IsLinux()) {
-			url += u"linux/%1.tar.xz"_q;
-		} else {
-			Unexpected("Platform value.");
-		}
-		url = url.arg(u"talpha%1_%2"_q.arg(cRealAlphaVersion()).arg(Core::countAlphaVersionSignature(cRealAlphaVersion())));
-
-		QGuiApplication::clipboard()->setText(url);
-
-		getDelegate()->show(
-			Ui::MakeInformBox(
-				"The link to the current private alpha "
-				"version of Telegram Desktop was copied to the clipboard."),
-			Ui::LayerOption::CloseOther);
-	} else {
-		File::OpenUrl(Core::App().changelogLink());
-	}
+	File::OpenUrl(Core::App().changelogLink());
 }
 
 void AboutBox::keyPressEvent(QKeyEvent *e) {
